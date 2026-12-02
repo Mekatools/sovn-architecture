@@ -11,13 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/atmosphere.css" />
+  <link rel="stylesheet" href="styles/atmosphere.css?v=2" />
 </head>
 <body>
-  <!-- Continuous 60 FPS Acoustic Contour & Daylight Caustic Canvas -->
+  <!-- Continuous 60 FPS Living Forest & WebGL Liquid Shader Canvas -->
   <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
 
-  <!-- Fixed Left Vertical Spine Rail (Replaces Traditional Top Navbar) -->
+  <!-- Fixed Left Vertical Spine Rail -->
   <aside class="spine-rail" aria-label="Primary studio navigation and acoustic meter">
     <a href="#threshold" class="spine-brand" aria-label="SOVN Home">
       <span class="brand-mark" aria-hidden="true"></span>
@@ -54,7 +54,7 @@
   <!-- Main Vertical Narrative World -->
   <main class="atelier-world" id="world">
 
-    <!-- 01. THE THRESHOLD: 50/50 Asymmetric Split + Widening Aperture -->
+    <!-- 01. THE THRESHOLD: 50/50 Asymmetric Split + Liquid-Glass Forest Portal -->
     <section id="threshold" class="chapter threshold-stage" data-db="68">
       <div class="threshold-copy">
         <div class="threshold-meta">
@@ -82,42 +82,12 @@
 
       <div class="threshold-aperture-wrap">
         <div class="aperture-frame" id="aperture-frame">
-          <div class="aperture-sky"></div>
           <div class="aperture-courtyard">
-            <!-- Layered Architectural Portal Artwork (SVG) -->
-            <svg class="portal-svg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="wallLight" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#D9D0C1" />
-                  <stop offset="100%" stop-color="#B8AD9B" />
-                </linearGradient>
-                <linearGradient id="innerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#2B2621" />
-                  <stop offset="100%" stop-color="#4A4239" />
-                </linearGradient>
-                <linearGradient id="sunBeam" x1="0%" y1="0%" x2="80%" y2="100%">
-                  <stop offset="0%" stop-color="#F6EFE2" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#F6EFE2" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <!-- Outer Masonry Frame -->
-              <rect width="600" height="760" fill="url(#wallLight)" />
-              <!-- Recessed Courtyard Opening -->
-              <rect x="105" y="95" width="390" height="570" fill="url(#innerShadow)" />
-              <!-- Distant Quiet Horizon inside Portal -->
-              <rect x="135" y="125" width="330" height="510" fill="#7D8781" opacity="0.38" />
-              <!-- Architectural Water Basin Line -->
-              <rect x="135" y="485" width="330" height="150" fill="#232B2E" opacity="0.75" />
-              <line x1="155" y1="530" x2="445" y2="530" stroke="#D89A52" stroke-opacity="0.45" stroke-width="1" />
-              <!-- Diagonal Afternoon Sun Cast -->
-              <polygon points="105,95 390,95 495,540 105,665" fill="url(#sunBeam)" />
-              <!-- Vertical Cedar Mullions -->
-              <line x1="300" y1="125" x2="300" y2="635" stroke="#1E1B18" stroke-opacity="0.4" stroke-width="2" />
-            </svg>
+            <svg class="portal-svg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
           </div>
           <div class="aperture-caption">
             <span>Exterior: 68 dB Street Hum</span>
-            <span id="aperture-status">Threshold Open · 14%</span>
+            <span id="aperture-status">Cedar Forest · 14% Open</span>
           </div>
         </div>
       </div>
@@ -134,7 +104,6 @@
       </div>
 
       <div class="simulator-board">
-        <!-- Live Cross-Section Architectural Drawing -->
         <div class="wall-diagram" aria-label="Interactive architectural wall cross-section">
           <div class="zone zone-outside">
             <span class="zone-tag">Street Field</span>
@@ -162,7 +131,6 @@
           </div>
         </div>
 
-        <!-- SVG Live Acoustic Attenuation Curve -->
         <div class="wave-chamber" aria-hidden="true">
           <svg id="sim-wave-svg" viewBox="0 0 800 120" preserveAspectRatio="none">
             <path id="sim-wave-path" d="M0,60 Q200,20 400,60 T800,60" fill="none" stroke="currentColor" stroke-width="1.5" />
@@ -170,7 +138,6 @@
           </svg>
         </div>
 
-        <!-- Tactile Control Deck -->
         <div class="sim-controls">
           <div class="sim-slider-group">
             <label for="wall-slider" class="slider-label">
@@ -267,7 +234,7 @@
       </div>
     </section>
 
-    <!-- 04. BUILT SANCTUARIES (Transitions World to Blue-Hour Dusk) -->
+    <!-- 04. BUILT SANCTUARIES -->
     <section id="works" class="chapter works-stage" data-db="24">
       <div class="section-intro">
         <span class="chapter-index">04</span>
@@ -342,7 +309,7 @@
       </div>
     </section>
 
-    <!-- 05. PEAK-END CLOSING: Evening Chamber Stillness -->
+    <!-- 05. PEAK-END CLOSING -->
     <section id="sanctuary-end" class="chapter closing-stage" data-db="22">
       <div class="closing-inner">
         <div class="hearth-beacon" aria-hidden="true"></div>
@@ -369,7 +336,7 @@
     </button>
   </nav>
 
-  <!-- Tactile Layered Blueprint Sheet (Commission Drawer) -->
+  <!-- Tactile Layered Blueprint Sheet -->
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
   <section
     id="commission-sheet"
@@ -417,6 +384,6 @@
     </form>
   </section>
 
-  <script type="module" src="scripts/world.js"></script>
+  <script type="module" src="scripts/world.js?v=2"></script>
 </body>
 </html>
