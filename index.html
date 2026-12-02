@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOVN — Acoustic Architecture Atelier</title>
+  <meta name="description" content="SOVN designs residential and contemplative architecture calibrated to 22 decibels of restorative stillness." />
+  <meta name="theme-color" content="#EDE8DF" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/atmosphere.css" />
+</head>
+<body>
+  <!-- Continuous 60 FPS Acoustic Contour & Daylight Caustic Canvas -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Left Vertical Spine Rail (Replaces Traditional Top Navbar) -->
+  <aside class="spine-rail" aria-label="Primary studio navigation and acoustic meter">
+    <a href="#threshold" class="spine-brand" aria-label="SOVN Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SOVN</span>
+    </a>
+
+    <nav class="spine-links" aria-label="Page chapters">
+      <a href="#threshold" class="spine-link is-active" data-section="threshold">Threshold</a>
+      <a href="#attenuation" class="spine-link" data-section="attenuation">Wall Cut</a>
+      <a href="#materials" class="spine-link" data-section="materials">Materials</a>
+      <a href="#works" class="spine-link" data-section="works">Sanctuaries</a>
+    </nav>
+
+    <div class="spine-acoustic">
+      <div class="db-readout" aria-live="polite" title="Current spatial acoustic level">
+        <span class="db-value" id="global-db">68</span>
+        <span class="db-unit">dB</span>
+      </div>
+      <button
+        type="button"
+        id="sound-toggle"
+        class="sound-btn"
+        aria-pressed="false"
+        aria-label="Toggle live synthesized room soundscape"
+      >
+        <span class="sound-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="sound-label">Sound Off</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Vertical Narrative World -->
+  <main class="atelier-world" id="world">
+
+    <!-- 01. THE THRESHOLD: 50/50 Asymmetric Split + Widening Aperture -->
+    <section id="threshold" class="chapter threshold-stage" data-db="68">
+      <div class="threshold-copy">
+        <div class="threshold-meta">
+          <span class="chapter-index">01</span>
+          <span class="chapter-location">55.6761° N · COPENHAGEN / KYOTO / ALIBAUG</span>
+        </div>
+
+        <h1 class="hero-statement">
+          Architecture measured not by square meters, but by the silence it holds.
+        </h1>
+
+        <p class="hero-lead">
+          Modern cities vibrate at sixty-eight decibels. Every wall we raise, every timber joint and mineral plaster plane, is calibrated to quiet the outside world down to twenty-two decibels of effortless breath.
+        </p>
+
+        <div class="threshold-cue">
+          <a href="#attenuation" class="hairline-action">
+            <span>Step across the threshold</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 3V15M9 15L4 10M9 15L14 10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="threshold-aperture-wrap">
+        <div class="aperture-frame" id="aperture-frame">
+          <div class="aperture-sky"></div>
+          <div class="aperture-courtyard">
+            <!-- Layered Architectural Portal Artwork (SVG) -->
+            <svg class="portal-svg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="wallLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D9D0C1" />
+                  <stop offset="100%" stop-color="#B8AD9B" />
+                </linearGradient>
+                <linearGradient id="innerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2B2621" />
+                  <stop offset="100%" stop-color="#4A4239" />
+                </linearGradient>
+                <linearGradient id="sunBeam" x1="0%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#F6EFE2" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#F6EFE2" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Masonry Frame -->
+              <rect width="600" height="760" fill="url(#wallLight)" />
+              <!-- Recessed Courtyard Opening -->
+              <rect x="105" y="95" width="390" height="570" fill="url(#innerShadow)" />
+              <!-- Distant Quiet Horizon inside Portal -->
+              <rect x="135" y="125" width="330" height="510" fill="#7D8781" opacity="0.38" />
+              <!-- Architectural Water Basin Line -->
+              <rect x="135" y="485" width="330" height="150" fill="#232B2E" opacity="0.75" />
+              <line x1="155" y1="530" x2="445" y2="530" stroke="#D89A52" stroke-opacity="0.45" stroke-width="1" />
+              <!-- Diagonal Afternoon Sun Cast -->
+              <polygon points="105,95 390,95 495,540 105,665" fill="url(#sunBeam)" />
+              <!-- Vertical Cedar Mullions -->
+              <line x1="300" y1="125" x2="300" y2="635" stroke="#1E1B18" stroke-opacity="0.4" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="aperture-caption">
+            <span>Exterior: 68 dB Street Hum</span>
+            <span id="aperture-status">Threshold Open · 14%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. INVENTED FEATURE: WALL-THICKNESS & SOUND-DROP SIMULATOR -->
+    <section id="attenuation" class="chapter simulator-stage" data-db="44">
+      <div class="section-intro">
+        <span class="chapter-index">02</span>
+        <h2 class="section-title">The Mass-to-Silence Ratio</h2>
+        <p class="section-body">
+          Quietness is physical density combined with decoupled air. Drag the section slider below to thicken the envelope from light timber framing to monolithic rammed earth and feel how ambient acoustic energy decays.
+        </p>
+      </div>
+
+      <div class="simulator-board">
+        <!-- Live Cross-Section Architectural Drawing -->
+        <div class="wall-diagram" aria-label="Interactive architectural wall cross-section">
+          <div class="zone zone-outside">
+            <span class="zone-tag">Street Field</span>
+            <strong class="zone-db">68 dB</strong>
+          </div>
+
+          <div class="wall-assembly" id="wall-assembly">
+            <div class="layer layer-glazing" title="Triple Laminated Acoustic Glazing">
+              <span>Acoustic Glass</span>
+            </div>
+            <div class="layer layer-air" title="Decoupled Air Cavity">
+              <span>Air Gap</span>
+            </div>
+            <div class="layer layer-mass" id="layer-mass" title="Rammed Earth & Mineral Core">
+              <span>Mineral Mass</span>
+            </div>
+            <div class="layer layer-felt" title="Compressed Wool Acoustic Liner">
+              <span>Felt Liner</span>
+            </div>
+          </div>
+
+          <div class="zone zone-inside">
+            <span class="zone-tag">Inner Chamber</span>
+            <strong class="zone-db" id="sim-inside-db">38 dB</strong>
+          </div>
+        </div>
+
+        <!-- SVG Live Acoustic Attenuation Curve -->
+        <div class="wave-chamber" aria-hidden="true">
+          <svg id="sim-wave-svg" viewBox="0 0 800 120" preserveAspectRatio="none">
+            <path id="sim-wave-path" d="M0,60 Q200,20 400,60 T800,60" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path id="sim-wave-echo" d="M0,60 Q200,90 400,60 T800,60" fill="none" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.4" />
+          </svg>
+        </div>
+
+        <!-- Tactile Control Deck -->
+        <div class="sim-controls">
+          <div class="sim-slider-group">
+            <label for="wall-slider" class="slider-label">
+              <span>Envelope Thickness</span>
+              <strong id="thickness-readout">320 mm · Lime-Earth Composite</strong>
+            </label>
+            <input
+              type="range"
+              id="wall-slider"
+              min="120"
+              max="580"
+              step="10"
+              value="320"
+              aria-label="Adjust architectural wall thickness in millimeters"
+            />
+            <div class="slider-scale" aria-hidden="true">
+              <span>120 mm Timber</span>
+              <span>320 mm Composite</span>
+              <span>580 mm Monolith</span>
+            </div>
+          </div>
+
+          <div class="sim-metrics">
+            <div class="metric-box">
+              <span class="metric-label">Attenuation</span>
+              <strong class="metric-val" id="attenuation-drop">−30 dB</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Perceived Loudness</span>
+              <strong class="metric-val" id="loudness-drop">12%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. INVENTED FEATURE: TACTILE MATERIAL ABSORPTION BOARD -->
+    <section id="materials" class="chapter materials-stage" data-db="31">
+      <div class="section-intro">
+        <span class="chapter-index">03</span>
+        <h2 class="section-title">Surfaces That Drink Echo</h2>
+        <p class="section-body">
+          Flat drywall bounces human speech endlessly. We finish interiors in porous, breathing matter. Tap any specimen below to test its acoustic absorption coefficient (NRC) and feel its harmonic decay.
+        </p>
+      </div>
+
+      <div class="specimen-field">
+        <button type="button" class="specimen-plate plate-earth is-selected" data-material="earth" data-nrc="0.58" data-freq="140" data-desc="Hand-compacted local subsoil mixed with crushed pumice. Absorbs low-frequency urban rumble while stabilizing indoor humidity.">
+          <span class="plate-swatch swatch-earth" aria-hidden="true"></span>
+          <span class="plate-meta">
+            <span class="plate-code">NRC 0.58 · Low-Band Mass</span>
+            <strong class="plate-name">Rammed Earth</strong>
+          </span>
+        </button>
+
+        <button type="button" class="specimen-plate plate-cedar" data-material="cedar" data-nrc="0.72" data-freq="220" data-desc="Quarter-sawn, lightly charred cedar slats spaced over mineral wool. Scatters mid-band chatter into warm softness.">
+          <span class="plate-swatch swatch-cedar" aria-hidden="true"></span>
+          <span class="plate-meta">
+            <span class="plate-code">NRC 0.72 · Slatted Diffusion</span>
+            <strong class="plate-name">Brushed Cedar</strong>
+          </span>
+        </button>
+
+        <button type="button" class="specimen-plate plate-plaster" data-material="plaster" data-nrc="0.64" data-freq="310" data-desc="Open-pore slaked lime mixed with hemp hurd. Micro-cavities trap sharp reflections without looking acoustic.">
+          <span class="plate-swatch swatch-plaster" aria-hidden="true"></span>
+          <span class="plate-meta">
+            <span class="plate-code">NRC 0.64 · Micro-Porous</span>
+            <strong class="plate-name">Hemp-Lime Plaster</strong>
+          </span>
+        </button>
+
+        <button type="button" class="specimen-plate plate-wool" data-material="wool" data-nrc="0.91" data-freq="95" data-desc="Unbleached Scandinavian fleece felted to 18mm density. Eliminates high-frequency flutter for sleeping chambers.">
+          <span class="plate-swatch swatch-wool" aria-hidden="true"></span>
+          <span class="plate-meta">
+            <span class="plate-code">NRC 0.91 · Deep Hush</span>
+            <strong class="plate-name">Raw Wool Felt</strong>
+          </span>
+        </button>
+      </div>
+
+      <div class="specimen-inspector" aria-live="polite">
+        <div class="inspector-col">
+          <span class="inspector-label">Active Surface</span>
+          <strong id="mat-title">Rammed Earth</strong>
+        </div>
+        <div class="inspector-col inspector-wide">
+          <span class="inspector-label">Acoustic Behavior</span>
+          <p id="mat-desc">Hand-compacted local subsoil mixed with crushed pumice. Absorbs low-frequency urban rumble while stabilizing indoor humidity.</p>
+        </div>
+        <div class="inspector-col">
+          <span class="inspector-label">Absorption</span>
+          <strong id="mat-nrc">58%</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. BUILT SANCTUARIES (Transitions World to Blue-Hour Dusk) -->
+    <section id="works" class="chapter works-stage" data-db="24">
+      <div class="section-intro">
+        <span class="chapter-index">04</span>
+        <h2 class="section-title">Constructed Stillness</h2>
+        <p class="section-body">
+          Three commissioned dwellings engineered around prevailing wind, street noise vectors, and deep evening quiet.
+        </p>
+      </div>
+
+      <div class="folio-stack">
+        <article class="folio-item">
+          <div class="folio-plan" aria-hidden="true">
+            <svg viewBox="0 0 320 200" fill="none">
+              <rect x="20" y="20" width="280" height="160" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+              <rect x="65" y="50" width="190" height="100" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="160" y1="50" x2="160" y2="150" stroke="currentColor" stroke-opacity="0.5"/>
+              <circle cx="112" cy="100" r="18" stroke="#D89A52" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="folio-details">
+            <div class="folio-top">
+              <span class="folio-place">Kyoto, Japan · 2024</span>
+              <span class="folio-db">64 dB → 22 dB</span>
+            </div>
+            <h3 class="folio-name">House of Cedar &amp; Moss</h3>
+            <p class="folio-text">
+              A narrow urban plot shielded behind an unperforated hinoki timber baffle wall, opening inward onto a sunken moss garden that dampens rain reflection.
+            </p>
+          </div>
+        </article>
+
+        <article class="folio-item">
+          <div class="folio-plan" aria-hidden="true">
+            <svg viewBox="0 0 320 200" fill="none">
+              <path d="M30 160 L30 45 L290 45 L290 160 Z" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+              <path d="M80 140 C120 75, 200 75, 240 140 Z" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="160" cy="112" r="14" stroke="#D89A52" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="folio-details">
+            <div class="folio-top">
+              <span class="folio-place">Alibaug, India · 2025</span>
+              <span class="folio-db">61 dB → 23 dB</span>
+            </div>
+            <h3 class="folio-name">Courtyard Twenty-Two</h3>
+            <p class="folio-text">
+              Built from 520mm pigmented basalt-lime walls and deep recessed monsoon verandas that turn coastal wind into a soft, low-octave hush.
+            </p>
+          </div>
+        </article>
+
+        <article class="folio-item">
+          <div class="folio-plan" aria-hidden="true">
+            <svg viewBox="0 0 320 200" fill="none">
+              <rect x="40" y="35" width="240" height="130" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+              <rect x="85" y="65" width="150" height="70" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="40" y1="100" x2="85" y2="100" stroke="#D89A52" stroke-width="1.2"/>
+              <line x1="235" y1="100" x2="280" y2="100" stroke="#D89A52" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="folio-details">
+            <div class="folio-top">
+              <span class="folio-place">Bergen, Norway · 2025</span>
+              <span class="folio-db">58 dB → 21 dB</span>
+            </div>
+            <h3 class="folio-name">Fjord Listening Pavilion</h3>
+            <p class="folio-text">
+              Cantilevered granite foundation isolated on elastomeric acoustic bearings, lined inside with raw Nordic fleece and hand-planed spruce.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. PEAK-END CLOSING: Evening Chamber Stillness -->
+    <section id="sanctuary-end" class="chapter closing-stage" data-db="22">
+      <div class="closing-inner">
+        <div class="hearth-beacon" aria-hidden="true"></div>
+        <span class="closing-db">22 dB · Night Sanctuary</span>
+        <h2 class="closing-title">When a room stops asking for your attention, you finally hear yourself think.</h2>
+        <button type="button" class="open-sheet-btn" id="open-commission-cta">
+          Request an Acoustic Audit &amp; Commission Dossier
+        </button>
+      </div>
+      <footer class="atelier-footer">
+        <span>SOVN Acoustic Architecture Atelier</span>
+        <span>hello@sovn.studio · Copenhagen · Kyoto · Alibaug</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Floating Bottom-Center Tactile Dock -->
+  <nav class="floating-dock" aria-label="Quick sanctuary controls">
+    <a href="#threshold" class="dock-btn">Threshold</a>
+    <a href="#attenuation" class="dock-btn">Wall Cut</a>
+    <a href="#materials" class="dock-btn">Materials</a>
+    <button type="button" class="dock-btn dock-accent" id="dock-commission-btn" aria-expanded="false" aria-controls="commission-sheet">
+      Commission
+    </button>
+  </nav>
+
+  <!-- Tactile Layered Blueprint Sheet (Commission Drawer) -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <section
+    id="commission-sheet"
+    class="commission-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sheet-heading"
+    hidden
+  >
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <div>
+        <span class="chapter-index">Dossier 2026</span>
+        <h2 id="sheet-heading" class="sheet-title">Commission a Quiet Space</h2>
+      </div>
+      <button type="button" id="close-sheet-btn" class="sheet-close" aria-label="Close commission sheet">
+        Close
+      </button>
+    </div>
+
+    <form id="commission-form" class="sheet-form">
+      <div class="form-row">
+        <label for="client-name">Your Name</label>
+        <input id="client-name" name="name" type="text" required placeholder="Aarav Mehta" />
+      </div>
+      <div class="form-row">
+        <label for="client-email">Email Address</label>
+        <input id="client-email" name="email" type="email" required placeholder="aarav@domain.com" />
+      </div>
+      <div class="form-row">
+        <label for="project-scope">Project Typology</label>
+        <select id="project-scope" name="scope">
+          <option value="Private Residence">Private Residence (New Build)</option>
+          <option value="Acoustic Retrofit">Urban Sanctuary Retrofit</option>
+          <option value="Contemplative Retreat">Contemplative / Listening Pavilion</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="target-stillness">Target Interior Stillness: <strong id="form-db-label">24 dB</strong></label>
+        <input id="target-stillness" type="range" min="20" max="34" value="24" />
+      </div>
+
+      <button type="submit" class="sheet-submit">Transmit Acoustic Brief</button>
+      <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <script type="module" src="scripts/world.js"></script>
+</body>
+</html>
